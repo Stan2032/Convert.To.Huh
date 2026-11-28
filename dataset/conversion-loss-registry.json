@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "registry_version": "2026.11.5",
+  "registry_version": "2026.11.6",
   "license": "CC0-1.0",
   "source": "https://github.com/Stan2032/Convert.To.Huh",
   "properties": [
@@ -695,7 +695,10 @@
       },
       "verification": "verified",
       "specimens": [
-        "corpus/video/reference.mkv"
+        "corpus/video/reference.mkv",
+        "corpus/video/grain.mkv",
+        "corpus/video/screen.mkv",
+        "corpus/video/gradient.mkv"
       ],
       "measured": {
         "engine_build": "ffmpeg 6.1.1",
@@ -703,7 +706,17 @@
         "metric": "SSIM (all planes) and PSNR vs the lossless reference",
         "note": "Lossless H.264 (`-qp 0`): bit-exact to the FFV1 reference, at 258,442 bytes\nagainst FFV1's 382,118. The control for the GPL edges, as VP9 lossless is for\nthe LGPL ones. `-qp 0`, not `-crf 0`: only a fixed quantiser of zero is\nlossless by construction.\n",
         "psnr_db": "inf",
+        "psnr_db_gradient": "inf",
+        "psnr_db_grain": "inf",
+        "psnr_db_screen": "inf",
+        "size_ratio_gradient": 0.674,
+        "size_ratio_grain": 1.016,
+        "size_ratio_reference": 0.676,
+        "size_ratio_screen": 0.705,
         "ssim": 1.0,
+        "ssim_gradient": 1.0,
+        "ssim_grain": 1.0,
+        "ssim_screen": 1.0,
         "tool": "tools/measure_video.py"
       },
       "generational": false
@@ -723,7 +736,10 @@
       },
       "verification": "verified",
       "specimens": [
-        "corpus/video/reference.mkv"
+        "corpus/video/reference.mkv",
+        "corpus/video/grain.mkv",
+        "corpus/video/screen.mkv",
+        "corpus/video/gradient.mkv"
       ],
       "measured": {
         "engine_build": "ffmpeg 6.1.1",
@@ -731,7 +747,17 @@
         "metric": "SSIM (all planes) and PSNR vs the lossless reference",
         "note": "x264's default quality (crf 23 is what `-c:v libx264` alone gives), so this\nis the H.264 conversion most people actually run. 69,109 bytes.\n",
         "psnr_db": 42.47,
+        "psnr_db_gradient": 38.85,
+        "psnr_db_grain": 32.48,
+        "psnr_db_screen": 30.73,
+        "size_ratio_gradient": 0.076,
+        "size_ratio_grain": 0.134,
+        "size_ratio_reference": 0.181,
+        "size_ratio_screen": 0.254,
         "ssim": 0.9935,
+        "ssim_gradient": 0.9876,
+        "ssim_grain": 0.8224,
+        "ssim_screen": 0.9176,
         "tool": "tools/measure_video.py"
       },
       "generational": true
@@ -751,7 +777,10 @@
       },
       "verification": "verified",
       "specimens": [
-        "corpus/video/reference.mkv"
+        "corpus/video/reference.mkv",
+        "corpus/video/grain.mkv",
+        "corpus/video/screen.mkv",
+        "corpus/video/gradient.mkv"
       ],
       "measured": {
         "engine_build": "ffmpeg 6.1.1",
@@ -759,7 +788,17 @@
         "metric": "SSIM (all planes) and PSNR vs the lossless reference",
         "note": "x265's default quality (crf 28). ffmpeg's H.265 guide says this \"should\nvisually correspond to libx264 video at CRF 23, but result in about half the\nfile size\". On this specimen it is 70% of the size (48,540 bytes vs 69,109)\nand LOWER on both metrics (SSIM 0.9850 vs 0.9935, 38.14 vs 42.47 dB). The\ntwo defaults are not equivalent here; whether they look equivalent is a\nperceptual question neither metric answers (ADR-0014, docs/RESEARCH.md §20.2).\n",
         "psnr_db": 38.14,
+        "psnr_db_gradient": 33.71,
+        "psnr_db_grain": 30.54,
+        "psnr_db_screen": 25.91,
+        "size_ratio_gradient": 0.032,
+        "size_ratio_grain": 0.018,
+        "size_ratio_reference": 0.127,
+        "size_ratio_screen": 0.203,
         "ssim": 0.985,
+        "ssim_gradient": 0.9714,
+        "ssim_grain": 0.6683,
+        "ssim_screen": 0.8438,
         "tool": "tools/measure_video.py"
       },
       "generational": true
@@ -910,7 +949,10 @@
       },
       "verification": "verified",
       "specimens": [
-        "corpus/video/reference.mkv"
+        "corpus/video/reference.mkv",
+        "corpus/video/grain.mkv",
+        "corpus/video/screen.mkv",
+        "corpus/video/gradient.mkv"
       ],
       "measured": {
         "engine_build": "ffmpeg 6.1.1",
@@ -918,7 +960,17 @@
         "metric": "SSIM (all planes) and PSNR vs the lossless reference",
         "note": "The control for the video edges, as FLAC is for audio: VP9's lossless mode\ndecodes BIT-EXACT to the FFV1 reference (SSIM 1.0, infinite PSNR) through the\nsame harness that scores the lossy edges below. A harness that invented loss\nwould invent it here too.\n",
         "psnr_db": "inf",
+        "psnr_db_gradient": "inf",
+        "psnr_db_grain": "inf",
+        "psnr_db_screen": "inf",
+        "size_ratio_gradient": 0.929,
+        "size_ratio_grain": 0.98,
+        "size_ratio_reference": 0.734,
+        "size_ratio_screen": 0.937,
         "ssim": 1.0,
+        "ssim_gradient": 1.0,
+        "ssim_grain": 1.0,
+        "ssim_screen": 1.0,
         "tool": "tools/measure_video.py"
       },
       "generational": false
@@ -938,7 +990,10 @@
       },
       "verification": "verified",
       "specimens": [
-        "corpus/video/reference.mkv"
+        "corpus/video/reference.mkv",
+        "corpus/video/grain.mkv",
+        "corpus/video/screen.mkv",
+        "corpus/video/gradient.mkv"
       ],
       "measured": {
         "engine_build": "ffmpeg 6.1.1",
@@ -946,7 +1001,17 @@
         "metric": "SSIM (all planes) and PSNR vs the lossless reference",
         "note": "Constant-quality VP9 (`-crf 40 -b:v 0`). Every frame kept, size and rate\nunchanged; the loss is in the signal alone. ADR-0014 requires naming the\nmetric because video metrics disagree: both SSIM and PSNR are recorded.\n",
         "psnr_db": 41.04,
+        "psnr_db_gradient": 37.28,
+        "psnr_db_grain": 31.21,
+        "psnr_db_screen": 30.36,
+        "size_ratio_gradient": 0.058,
+        "size_ratio_grain": 0.036,
+        "size_ratio_reference": 0.126,
+        "size_ratio_screen": 0.241,
         "ssim": 0.9916,
+        "ssim_gradient": 0.9835,
+        "ssim_grain": 0.6978,
+        "ssim_screen": 0.9043,
         "tool": "tools/measure_video.py"
       },
       "generational": true
@@ -966,7 +1031,10 @@
       },
       "verification": "verified",
       "specimens": [
-        "corpus/video/reference.mkv"
+        "corpus/video/reference.mkv",
+        "corpus/video/grain.mkv",
+        "corpus/video/screen.mkv",
+        "corpus/video/gradient.mkv"
       ],
       "measured": {
         "engine_build": "ffmpeg 6.1.1",
@@ -974,7 +1042,17 @@
         "metric": "SSIM (all planes) and PSNR vs the lossless reference",
         "note": "MPEG-4 Part 2 (the native `mpeg4` encoder, LGPL) at fixed quantiser 8.\nLower fidelity than VP9 above on both metrics, as a 1999 codec should be.\n",
         "psnr_db": 37.72,
+        "psnr_db_gradient": 35.95,
+        "psnr_db_grain": 30.97,
+        "psnr_db_screen": 30.17,
+        "size_ratio_gradient": 0.1,
+        "size_ratio_grain": 0.065,
+        "size_ratio_reference": 0.369,
+        "size_ratio_screen": 0.461,
         "ssim": 0.9782,
+        "ssim_gradient": 0.9707,
+        "ssim_grain": 0.693,
+        "ssim_screen": 0.8953,
         "tool": "tools/measure_video.py"
       },
       "generational": true
@@ -1225,15 +1303,31 @@
       },
       "verification": "verified",
       "specimens": [
-        "corpus/video/reference.mkv"
+        "corpus/video/reference.mkv",
+        "corpus/video/grain.mkv",
+        "corpus/video/screen.mkv",
+        "corpus/video/gradient.mkv"
       ],
       "measured": {
         "engine_build": "GStreamer 1.24.2",
         "frames": "50 -> 49 in 9 of 10 runs; 50 -> 50 in 1",
+        "frames_gradient": "50 -> 30",
+        "frames_grain": "50 -> 27",
+        "frames_screen": "50 -> 27",
         "metric": "SSIM (all planes) and PSNR over frames present in both streams; decoded frame count",
-        "note": "INTERMITTENTLY DROPS THE LAST FRAME. Ten runs: nine wrote 49 frames (1.96 s\nof a 2.00 s clip), one wrote all 50. Every frame that IS written decodes\nbit-exact to the FFV1 reference (SSIM 1.0, infinite PSNR), so the loss is in\n`time` alone. libvpx's VP9 encoder is lossless at quantiser 0; vp9enc has no\n`lossless` property, and pinning min- and max-quantizer to 0 reaches it.\n\nCause, isolated stage by stage (10 runs each): demux alone, and FFV1 decode\nalone, always pass 50 frames; the full chain loses the last one only with the\ndecoder multithreaded, and never with `avdec_ffv1 max-threads=1` (5 of 5 runs\ngave 50 bit-exact frames, agreeing with ffmpeg's VP9 lossless edge). The\ndecoder finishes its last frame after EOS has already been handled when a slow\nelement sits downstream. Reported upstream in 2016 as GNOME bug 774190\n(\"avdec_ffv1: When using multiple threads decoder doesn't wait until all\nthreads finish\"), closed RESOLVED INCOMPLETE; present in gst-libav 1.24.1.\n\n`time = \"degraded\"`, not `preserved`, because a planner must assume the run\nit gets is one of the nine.\n",
+        "note": "LOSES FRAMES IN TWO SEPARATE WAYS, both at end of stream. Every frame that IS\nwritten decodes bit-exact on all four specimens; the loss is in `time` alone.\n\n1. The ENCODER discards its lookahead (deterministic, content-dependent). On\nthe grain, screen and gradient specimens it wrote 27, 27 and 30 of 50 frames,\nthe same count on every run, stopping at 1.04 s. Frames lost = lag-in-frames\nminus 3 (lag 0: 50 kept; 5: 48; 15: 38; 25, the default: 28), and it\nreproduces with `videotestsrc pattern=snow` and no demuxer, so it is vp9enc\nitself. gstvpxenc.c (1.24.2, and unchanged on main) drains by calling\n`vpx_codec_encode(..., NULL, ...)` ONCE; libvpx's API (vpx_encoder.h) says to\nkeep calling it \"until vpx_codec_get_cx_data() returns no data\". Whatever is\nstill in the lookahead is dropped. Simple content (the reference) evidently\nleaves nothing queued, so it escapes this one.\n\n2. The DECODER races at EOS (intermittent), which is what the reference\nshowed: ten runs, nine wrote 49 frames (1.96 s of a 2.00 s clip), one wrote\nall 50. Every frame that IS written decodes\nbit-exact to the FFV1 reference (SSIM 1.0, infinite PSNR), so the loss is in\n`time` alone. libvpx's VP9 encoder is lossless at quantiser 0; vp9enc has no\n`lossless` property, and pinning min- and max-quantizer to 0 reaches it.\n\nCause 2, isolated stage by stage (10 runs each): demux alone, and FFV1 decode\nalone, always pass 50 frames; the full chain loses the last one only with the\ndecoder multithreaded, and never with `avdec_ffv1 max-threads=1` (5 of 5 runs\ngave 50 bit-exact frames, agreeing with ffmpeg's VP9 lossless edge). The\ndecoder finishes its last frame after EOS has already been handled when a slow\nelement sits downstream. Reported upstream in 2016 as GNOME bug 774190\n(\"avdec_ffv1: When using multiple threads decoder doesn't wait until all\nthreads finish\"), closed RESOLVED INCOMPLETE; present in gst-libav 1.24.1.\n\n`time = \"degraded\"`, not `preserved`: on high-entropy content close to half\nthe clip is gone, every time. `vp9enc lag-in-frames=0` avoids cause 1 and\n`avdec_ffv1 max-threads=1` cause 2; this edge records the defaults because\nthey are what a user runs (docs/RESEARCH.md §20.3, §20.4).\n",
         "psnr_db": "inf",
+        "psnr_db_gradient": "inf",
+        "psnr_db_grain": "inf",
+        "psnr_db_screen": "inf",
+        "size_ratio_gradient": 0.457,
+        "size_ratio_grain": 0.527,
+        "size_ratio_reference": 0.647,
+        "size_ratio_screen": 0.552,
         "ssim": 1.0,
+        "ssim_gradient": 1.0,
+        "ssim_grain": 1.0,
+        "ssim_screen": 1.0,
         "tool": "tools/measure_video.py"
       },
       "generational": false

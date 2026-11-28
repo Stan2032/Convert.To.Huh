@@ -327,7 +327,12 @@ requires        = []
 
 [edge.verification]
 status      = "verified"
-specimens   = ["corpus/video/reference.mkv"]
+specimens   = [
+  "corpus/video/reference.mkv",
+  "corpus/video/grain.mkv",
+  "corpus/video/screen.mkv",
+  "corpus/video/gradient.mkv",
+]
 verified_at = "2026-11-27"
 verified_by = "capability-cartographer"
 
@@ -338,6 +343,16 @@ metric       = "SSIM (all planes) and PSNR vs the lossless reference"
 ssim         = 1.0
 psnr_db      = "inf"
 frames       = "50 -> 50"
+ssim_grain         = 1.0
+psnr_db_grain      = "inf"
+ssim_screen        = 1.0
+psnr_db_screen     = "inf"
+ssim_gradient      = 1.0
+psnr_db_gradient   = "inf"
+size_ratio_reference = 0.734
+size_ratio_grain     = 0.98
+size_ratio_screen    = 0.937
+size_ratio_gradient  = 0.929
 note = """
 The control for the video edges, as FLAC is for audio: VP9's lossless mode
 decodes BIT-EXACT to the FFV1 reference (SSIM 1.0, infinite PSNR) through the
@@ -372,7 +387,12 @@ requires        = []
 
 [edge.verification]
 status      = "verified"
-specimens   = ["corpus/video/reference.mkv"]
+specimens   = [
+  "corpus/video/reference.mkv",
+  "corpus/video/grain.mkv",
+  "corpus/video/screen.mkv",
+  "corpus/video/gradient.mkv",
+]
 verified_at = "2026-11-27"
 verified_by = "capability-cartographer"
 
@@ -383,6 +403,16 @@ metric       = "SSIM (all planes) and PSNR vs the lossless reference"
 ssim         = 0.9916
 psnr_db      = 41.04
 frames       = "50 -> 50"
+ssim_grain         = 0.6978
+psnr_db_grain      = 31.21
+ssim_screen        = 0.9043
+psnr_db_screen     = 30.36
+ssim_gradient      = 0.9835
+psnr_db_gradient   = 37.28
+size_ratio_reference = 0.126
+size_ratio_grain     = 0.036
+size_ratio_screen    = 0.241
+size_ratio_gradient  = 0.058
 note = """
 Constant-quality VP9 (`-crf 40 -b:v 0`). Every frame kept, size and rate
 unchanged; the loss is in the signal alone. ADR-0014 requires naming the
@@ -416,7 +446,12 @@ requires        = []
 
 [edge.verification]
 status      = "verified"
-specimens   = ["corpus/video/reference.mkv"]
+specimens   = [
+  "corpus/video/reference.mkv",
+  "corpus/video/grain.mkv",
+  "corpus/video/screen.mkv",
+  "corpus/video/gradient.mkv",
+]
 verified_at = "2026-11-27"
 verified_by = "capability-cartographer"
 
@@ -427,6 +462,16 @@ metric       = "SSIM (all planes) and PSNR vs the lossless reference"
 ssim         = 0.9782
 psnr_db      = 37.72
 frames       = "50 -> 50"
+ssim_grain         = 0.693
+psnr_db_grain      = 30.97
+ssim_screen        = 0.8953
+psnr_db_screen     = 30.17
+ssim_gradient      = 0.9707
+psnr_db_gradient   = 35.95
+size_ratio_reference = 0.369
+size_ratio_grain     = 0.065
+size_ratio_screen    = 0.461
+size_ratio_gradient  = 0.1
 note = """
 MPEG-4 Part 2 (the native `mpeg4` encoder, LGPL) at fixed quantiser 8.
 Lower fidelity than VP9 above on both metrics, as a 1999 codec should be.

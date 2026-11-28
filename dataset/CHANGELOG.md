@@ -7,6 +7,20 @@ Two version numbers, deliberately separate:
 - **`registry_version`** (calendar, `YYYY.MM.N`) changes when the *data*
   changes: an edge added, a loss value corrected, a count updated.
 
+## registry 2026.11.6 · schema 1.2.0
+
+**Data.** Every video edge now carries results on four specimens, not one:
+the reference plus `grain`, `screen` and `gradient` (per-specimen keys such as
+`ssim_grain` and `size_ratio_screen` in `measured`). The same edge scores
+SSIM 0.99 on the reference and 0.67 to 0.82 on grain, and x265's default
+ranks last on three of the four. Lossless edges stay bit-exact on all four.
+
+**Correction.** GStreamer's VP9 edge loses far more than one frame on
+high-entropy content: 27 to 30 of 50 frames kept, every run. vp9enc flushes
+libvpx once at end of stream and discards its lookahead
+(docs/RESEARCH.md §20.4). Still declared `time: degraded`; the note now gives
+both causes and both workarounds.
+
 ## registry 2026.11.5 · schema 1.2.0
 
 **Data.** GStreamer as a second VP9 engine: Matroska to WebM through

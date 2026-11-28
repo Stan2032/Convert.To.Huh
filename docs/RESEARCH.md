@@ -2326,6 +2326,55 @@ because a planner cannot choose which run it gets. And a fidelity metric
 computed over misaligned streams measures the misalignment: the harness must
 establish which frames correspond before scoring any of them.
 
+### 20.4 One clip was not enough: the same edge scores 0.99 or 0.67
+
+Three more lossless specimens (`corpus/generate_video.py`: `grain`, the
+reference picture under temporal noise; `screen`, flat two-colour cells with
+hard edges; `gradient`, a continuous Mandelbrot zoom) were run through every
+video edge with `tools/measure_video.py --matrix`. They are 1.7 to 4 MB each
+and regenerate byte-identically, so they are built rather than committed.
+
+SSIM (all planes); PSNR moves the same way:
+
+| Edge | reference | grain | screen | gradient |
+|---|---|---|---|---|
+| VP9 crf 40 | 0.9916 | 0.6978 | 0.9043 | 0.9835 |
+| MPEG-4 q8 | 0.9782 | 0.6930 | 0.8953 | 0.9707 |
+| x264 crf 23 | 0.9935 | 0.8224 | 0.9176 | 0.9876 |
+| x265 crf 28 | 0.9850 | 0.6683 | 0.8438 | 0.9714 |
+
+**The spread within one edge dwarfs the spread between edges.** x265's default
+runs from 0.985 to 0.668 depending on content; on the reference alone, all
+four edges sat within 0.016 of each other. Every number published from the
+reference alone overstated fidelity on grain by 0.17 to 0.32 SSIM.
+
+**The ranking is content-dependent too.** On the reference, x265's default beat
+MPEG-4 q8. On the other three it came last, and on grain it wrote 1.8% of the
+source's bytes where x264 wrote 13%: it discards the grain rather than coding
+it. Whether that is a loss a viewer minds is a perceptual question SSIM cannot
+answer (it scores grain removal as damage), but it is a loss of signal either
+way, and a constant-quality setting does not mean constant quality across
+content.
+
+**Lossless is not always smaller.** x264 `-qp 0` wrote 0.67x FFV1's size on the
+reference and 1.016x on grain.
+
+**GStreamer's second loss.** On all three new specimens GStreamer's VP9 edge
+wrote only 27, 27 and 30 of 50 frames, deterministically. The cause is in
+`gstvpxenc.c`'s drain: it flushes libvpx once at end of stream, where
+libvpx's API requires flushing until no packet comes out, so frames still in
+the lookahead are discarded. Lost frames track `lag-in-frames` exactly
+(minus 3), the bug reproduces with no demuxer, and the drain code is
+unchanged on GStreamer's main branch. With `lag-in-frames=0` and a
+single-threaded decoder, all four specimens come through complete and
+bit-exact.
+
+**Design implication.** A verified edge measured on one specimen is a claim
+about that specimen. Video edges now carry per-specimen results
+(`ssim_grain`, `psnr_db_screen`, `size_ratio_gradient`, ...), and a
+consumer choosing between encoders should read the row for content like
+theirs, not the headline.
+
 ## Sources
 
 - [Convert To It](https://converttoit.com/) · [Grokipedia: Convert to it](https://grokipedia.com/page/Convert_to_it) · [Convert To It API](https://converttoit.com/api)

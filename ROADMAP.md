@@ -9,7 +9,7 @@ the scope line in [README.md](README.md), which CI checks against the registry.
 | PDF | Sanitization measured on 40 real PDFs, including visual fidelity of the rebuild (stored and as viewed) |
 | Audio (WAV, MP3, FLAC) | Measured across three engines (ffmpeg, SoX, GStreamer), on tonal, broadband and transient specimens |
 | Office (DOC, XLS, PPT) | LibreOffice to PDF measured on synthetic specimens and 60 real documents |
-| Video (MKV, WebM, MP4) | VP9, MPEG-4, H.264 and H.265 via ffmpeg, VP9 cross-checked with GStreamer, on a synthetic lossless reference (SSIM and PSNR); no real-file tier yet |
+| Video (MKV, WebM, MP4) | VP9, MPEG-4, H.264 and H.265 via ffmpeg, VP9 cross-checked with GStreamer, on four synthetic lossless specimens (SSIM and PSNR per specimen); no real-file tier yet |
 
 ## Next, in priority order
 
@@ -18,9 +18,9 @@ the scope line in [README.md](README.md), which CI checks against the registry.
    where an observation can see it (now including metadata). Signal fidelity and text are
    not yet counted; each needs an observation that detects the declared
    outcome, not a threshold.
-2. **Video beyond one clip.** More than one specimen (motion, film grain, flat
-   animation behave differently under every codec), and a real-video corpus
-   with clear licensing (Govdocs1 has none).
+2. **Real video.** Four synthetic specimens show fidelity varies by 0.3 SSIM
+   with content; a real-video corpus with clear licensing (Govdocs1 has none)
+   is what would say which row real files fall in.
 
 ## Not planned
 

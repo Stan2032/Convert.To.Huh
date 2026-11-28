@@ -246,7 +246,12 @@ requires        = []
 
 [edge.verification]
 status      = "verified"
-specimens   = ["corpus/video/reference.mkv"]
+specimens   = [
+  "corpus/video/reference.mkv",
+  "corpus/video/grain.mkv",
+  "corpus/video/screen.mkv",
+  "corpus/video/gradient.mkv",
+]
 verified_at = "2026-11-27"
 verified_by = "capability-cartographer"
 
@@ -257,14 +262,42 @@ metric       = "SSIM (all planes) and PSNR over frames present in both streams; 
 ssim         = 1.0
 psnr_db      = "inf"
 frames       = "50 -> 49 in 9 of 10 runs; 50 -> 50 in 1"
+ssim_grain         = 1.0
+psnr_db_grain      = "inf"
+frames_grain       = "50 -> 27"
+ssim_screen        = 1.0
+psnr_db_screen     = "inf"
+frames_screen      = "50 -> 27"
+ssim_gradient      = 1.0
+psnr_db_gradient   = "inf"
+frames_gradient    = "50 -> 30"
+size_ratio_reference = 0.647
+size_ratio_grain     = 0.527
+size_ratio_screen    = 0.552
+size_ratio_gradient  = 0.457
 note = """
-INTERMITTENTLY DROPS THE LAST FRAME. Ten runs: nine wrote 49 frames (1.96 s
-of a 2.00 s clip), one wrote all 50. Every frame that IS written decodes
+LOSES FRAMES IN TWO SEPARATE WAYS, both at end of stream. Every frame that IS
+written decodes bit-exact on all four specimens; the loss is in `time` alone.
+
+1. The ENCODER discards its lookahead (deterministic, content-dependent). On
+the grain, screen and gradient specimens it wrote 27, 27 and 30 of 50 frames,
+the same count on every run, stopping at 1.04 s. Frames lost = lag-in-frames
+minus 3 (lag 0: 50 kept; 5: 48; 15: 38; 25, the default: 28), and it
+reproduces with `videotestsrc pattern=snow` and no demuxer, so it is vp9enc
+itself. gstvpxenc.c (1.24.2, and unchanged on main) drains by calling
+`vpx_codec_encode(..., NULL, ...)` ONCE; libvpx's API (vpx_encoder.h) says to
+keep calling it "until vpx_codec_get_cx_data() returns no data". Whatever is
+still in the lookahead is dropped. Simple content (the reference) evidently
+leaves nothing queued, so it escapes this one.
+
+2. The DECODER races at EOS (intermittent), which is what the reference
+showed: ten runs, nine wrote 49 frames (1.96 s of a 2.00 s clip), one wrote
+all 50. Every frame that IS written decodes
 bit-exact to the FFV1 reference (SSIM 1.0, infinite PSNR), so the loss is in
 `time` alone. libvpx's VP9 encoder is lossless at quantiser 0; vp9enc has no
 `lossless` property, and pinning min- and max-quantizer to 0 reaches it.
 
-Cause, isolated stage by stage (10 runs each): demux alone, and FFV1 decode
+Cause 2, isolated stage by stage (10 runs each): demux alone, and FFV1 decode
 alone, always pass 50 frames; the full chain loses the last one only with the
 decoder multithreaded, and never with `avdec_ffv1 max-threads=1` (5 of 5 runs
 gave 50 bit-exact frames, agreeing with ffmpeg's VP9 lossless edge). The
@@ -273,6 +306,8 @@ element sits downstream. Reported upstream in 2016 as GNOME bug 774190
 ("avdec_ffv1: When using multiple threads decoder doesn't wait until all
 threads finish"), closed RESOLVED INCOMPLETE; present in gst-libav 1.24.1.
 
-`time = "degraded"`, not `preserved`, because a planner must assume the run
-it gets is one of the nine.
+`time = "degraded"`, not `preserved`: on high-entropy content close to half
+the clip is gone, every time. `vp9enc lag-in-frames=0` avoids cause 1 and
+`avdec_ffv1 max-threads=1` cause 2; this edge records the defaults because
+they are what a user runs (docs/RESEARCH.md §20.3, §20.4).
 """

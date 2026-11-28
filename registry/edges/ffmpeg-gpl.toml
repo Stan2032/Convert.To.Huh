@@ -28,7 +28,12 @@ requires        = []
 
 [edge.verification]
 status      = "verified"
-specimens   = ["corpus/video/reference.mkv"]
+specimens   = [
+  "corpus/video/reference.mkv",
+  "corpus/video/grain.mkv",
+  "corpus/video/screen.mkv",
+  "corpus/video/gradient.mkv",
+]
 verified_at = "2026-11-27"
 verified_by = "capability-cartographer"
 
@@ -39,6 +44,16 @@ metric       = "SSIM (all planes) and PSNR vs the lossless reference"
 ssim         = 1.0
 psnr_db      = "inf"
 frames       = "50 -> 50"
+ssim_grain         = 1.0
+psnr_db_grain      = "inf"
+ssim_screen        = 1.0
+psnr_db_screen     = "inf"
+ssim_gradient      = 1.0
+psnr_db_gradient   = "inf"
+size_ratio_reference = 0.676
+size_ratio_grain     = 1.016
+size_ratio_screen    = 0.705
+size_ratio_gradient  = 0.674
 note = """
 Lossless H.264 (`-qp 0`): bit-exact to the FFV1 reference, at 258,442 bytes
 against FFV1's 382,118. The control for the GPL edges, as VP9 lossless is for
@@ -73,7 +88,12 @@ requires        = []
 
 [edge.verification]
 status      = "verified"
-specimens   = ["corpus/video/reference.mkv"]
+specimens   = [
+  "corpus/video/reference.mkv",
+  "corpus/video/grain.mkv",
+  "corpus/video/screen.mkv",
+  "corpus/video/gradient.mkv",
+]
 verified_at = "2026-11-27"
 verified_by = "capability-cartographer"
 
@@ -84,6 +104,16 @@ metric       = "SSIM (all planes) and PSNR vs the lossless reference"
 ssim         = 0.9935
 psnr_db      = 42.47
 frames       = "50 -> 50"
+ssim_grain         = 0.8224
+psnr_db_grain      = 32.48
+ssim_screen        = 0.9176
+psnr_db_screen     = 30.73
+ssim_gradient      = 0.9876
+psnr_db_gradient   = 38.85
+size_ratio_reference = 0.181
+size_ratio_grain     = 0.134
+size_ratio_screen    = 0.254
+size_ratio_gradient  = 0.076
 note = """
 x264's default quality (crf 23 is what `-c:v libx264` alone gives), so this
 is the H.264 conversion most people actually run. 69,109 bytes.
@@ -116,7 +146,12 @@ requires        = []
 
 [edge.verification]
 status      = "verified"
-specimens   = ["corpus/video/reference.mkv"]
+specimens   = [
+  "corpus/video/reference.mkv",
+  "corpus/video/grain.mkv",
+  "corpus/video/screen.mkv",
+  "corpus/video/gradient.mkv",
+]
 verified_at = "2026-11-27"
 verified_by = "capability-cartographer"
 
@@ -127,6 +162,16 @@ metric       = "SSIM (all planes) and PSNR vs the lossless reference"
 ssim         = 0.9850
 psnr_db      = 38.14
 frames       = "50 -> 50"
+ssim_grain         = 0.6683
+psnr_db_grain      = 30.54
+ssim_screen        = 0.8438
+psnr_db_screen     = 25.91
+ssim_gradient      = 0.9714
+psnr_db_gradient   = 33.71
+size_ratio_reference = 0.127
+size_ratio_grain     = 0.018
+size_ratio_screen    = 0.203
+size_ratio_gradient  = 0.032
 note = """
 x265's default quality (crf 28). ffmpeg's H.265 guide says this "should
 visually correspond to libx264 video at CRF 23, but result in about half the

@@ -3,6 +3,7 @@
 
     python3 tools/measure_video.py REFERENCE CONVERTED
     python3 tools/measure_video.py --self-test
+    python3 tools/measure_video.py --matrix      # every video edge x every specimen
 
 Reports, for the first video stream:
 
@@ -17,14 +18,22 @@ SSIM and PSNR disagree on video more than on stills (ADR-0014), so both are
 reported and neither is collapsed into a score. PSNR of identical streams is
 infinite; ffmpeg prints "inf".
 
-Needs ffmpeg and ffprobe. Standard library otherwise.
+`--matrix` runs every video edge in registry/edges/ on every specimen in
+corpus/video/ (run corpus/generate_video.py first), exactly as each edge's
+`invocation` is written, and prints the results as JSON. The per-specimen
+keys in the registry (`ssim_grain`, `psnr_db_screen`, ...) come from it.
+
+Needs ffmpeg and ffprobe (and gst-launch-1.0 for GStreamer edges). Standard
+library otherwise.
 """
 import argparse
 import json
 import re
 import subprocess
 import sys
+import shlex
 import tempfile
+import tomllib
 from pathlib import Path
 
 
@@ -118,15 +127,70 @@ def self_test() -> int:
     return 1 if bad else 0
 
 
+ROOT = Path(__file__).resolve().parent.parent
+VIDEO_PROGRAMS = {"ffmpeg": "ffmpeg", "ffmpeg-gpl": "ffmpeg", "gstreamer": "gst-launch-1.0"}
+EXT = {"video/webm": "webm", "video/mp4": "mp4", "video/x-matroska": "mkv"}
+
+
+def video_edges() -> list[dict]:
+    out = []
+    for path in sorted((ROOT / "registry" / "edges").glob("*.toml")):
+        for e in tomllib.loads(path.read_text()).get("edge", []):
+            if e.get("from_kind") == "VideoStream" and e.get("engine") in VIDEO_PROGRAMS \
+                    and e.get("invocation"):
+                out.append(e)
+    return out
+
+
+def run_edge(edge: dict, src: Path, dst: Path) -> None:
+    """Run an edge's invocation verbatim, with IN/OUT substituted as whole
+    tokens or `location=` values, the same placeholders the executor accepts."""
+    toks = []
+    for t in shlex.split(edge["invocation"]):
+        t = {"IN": str(src), "OUT": str(dst)}.get(t, t)
+        t = t.replace("location=IN", f"location={src}").replace("location=OUT", f"location={dst}")
+        toks.append(t)
+    if toks[0] != VIDEO_PROGRAMS[edge["engine"]]:
+        raise SystemExit(f"invocation does not start with its engine: {edge['invocation']}")
+    if toks[0] == "ffmpeg":
+        toks[1:1] = ["-v", "error", "-y"]
+    else:
+        toks.insert(1, "-q")
+    subprocess.run(toks, check=True, capture_output=True)
+
+
+def matrix() -> dict:
+    specimens = sorted((ROOT / "corpus" / "video").glob("*.mkv"))
+    if len(specimens) < 2:
+        raise SystemExit("run corpus/generate_video.py first")
+    results = {}
+    with tempfile.TemporaryDirectory() as td:
+        for e in video_edges():
+            row = {}
+            for spec in specimens:
+                dst = Path(td) / f"out.{EXT[e['to']]}"
+                run_edge(e, spec, dst)
+                m = measure(spec, dst)
+                row[spec.stem] = {"ssim": m["ssim"], "psnr_db": m["psnr_db"],
+                                  "frames": f"{m['reference']['frames']} -> {m['converted']['frames']}",
+                                  "size_ratio": round(dst.stat().st_size / spec.stat().st_size, 3)}
+            results[f"{e['engine']} | {e['invocation']}"] = row
+    return results
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("reference", nargs="?")
     ap.add_argument("converted", nargs="?")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--matrix", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
+    if a.matrix:
+        print(json.dumps(matrix(), indent=2))
+        return 0
     if not a.reference or not a.converted:
         ap.error("need REFERENCE and CONVERTED (or --self-test)")
     print(json.dumps(measure(Path(a.reference), Path(a.converted)), indent=2))
